@@ -65,7 +65,7 @@ The exercises use different sets of columns, so compare numbers only within the 
 - A tree that is too deep overfits and one that is too shallow underfits. I chose the size by comparing validation errors.
 - Averaging many trees (a random forest) cut the error by about a quarter compared with one unlimited tree.
 - Missing values: more complex is not always better. Median imputation beat mean imputation here, and dropping the columns was close behind.
-- Categorical data must be encoded. Ordinal encoding fails if the dat data has categories the training data lacks, and one-hot encoding is only practical for columns with few unique values.
+- Categorical data must be encoded. Ordinal encoding fails if the validation data has categories the training data lacks, and one-hot encoding is only practical for columns with few unique values.
 - A pipeline keeps preprocessing and the model together, so the same steps are applied to training, validation and test data.
 - Cross-validation gives a steadier estimate than a single split, and I used it to choose the number of trees.
 - XGBoost's parameters matter a lot: one tree gave an error of 42,679, the defaults 18,162.

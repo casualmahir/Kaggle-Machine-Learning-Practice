@@ -51,12 +51,12 @@ The exercises use different sets of columns, so compare numbers only within the 
 | Missing values | Median imputation | 17,792 |
 | Categorical variables | Drop categorical columns | 17,838 |
 | Categorical variables | Ordinal encoding | 17,098 |
-| Categorical variables | One-hot encoding | FILL IN |
+| Categorical variables | One-hot encoding | 17,525 |
 | Pipelines | Tutorial pipeline | 17,615 |
 | Pipelines | My pipeline | 17,540 |
 | Cross-validation | Best number of trees (3-fold) | 200 |
 | XGBoost | Default parameters | 18,162 |
-| XGBoost | 1000 trees, learning rate 0.05 | FILL IN |
+| XGBoost | 1000 trees, learning rate 0.05 | 17,224 |
 | XGBoost | One tree (deliberately bad) | 42,679 |
 
 ## What I learned

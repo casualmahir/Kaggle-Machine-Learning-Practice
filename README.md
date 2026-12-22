@@ -1,6 +1,6 @@
 # Kaggle Machine Learning Practice
 
-My exercise code from Kaggle Learn's **Intro to Machine Learning** course, using scikit-learn and the Iowa house prices data.
+My exercise code from Kaggle Learn's **Intro to Machine Learning** and **Intermediate Machine Learning** courses, using scikit-learn, XGBoost and the Iowa house prices data.
 
 ## Intro to Machine Learning
 
@@ -25,16 +25,56 @@ Lesson 1 ("How Models Work") has no exercise, so there is no file for it.
 
 Housing Prices Competition for Kaggle Learn Users: public score (MAE) **20,987**.
 
+## Intermediate Machine Learning
+
+The code is in `intermediate-machine-learning/`.
+
+| File | Topic |
+|---|---|
+| `01_introduction.py` | Comparing five random forests |
+| `02_missing_values.py` | Dropping columns vs mean and median imputation |
+| `03_categorical_variables.py` | Dropping, ordinal and one-hot encoding |
+| `04_pipelines.py` | Preprocessing and model in one pipeline |
+| `05_cross_validation.py` | Choosing the number of trees with cross-validation |
+| `06_xgboost.py` | Gradient boosting with XGBoost |
+| `07_data_leakage.py` | Notes on target leakage and train-test contamination |
+
+### Results (validation MAE, 80/20 split, `random_state=0`)
+
+The exercises use different sets of columns, so compare numbers only within the same exercise.
+
+| Exercise | Approach | MAE |
+|---|---|---|
+| Introduction | Best of five random forests (model 3) | 23,528 |
+| Missing values | Drop columns with missing values | 17,838 |
+| Missing values | Mean imputation | 18,063 |
+| Missing values | Median imputation | 17,792 |
+| Categorical variables | Drop categorical columns | 17,838 |
+| Categorical variables | Ordinal encoding | 17,098 |
+| Categorical variables | One-hot encoding | FILL IN |
+| Pipelines | Tutorial pipeline | 17,615 |
+| Pipelines | My pipeline | 17,540 |
+| Cross-validation | Best number of trees (3-fold) | 200 |
+| XGBoost | Default parameters | 18,162 |
+| XGBoost | 1000 trees, learning rate 0.05 | FILL IN |
+| XGBoost | One tree (deliberately bad) | 42,679 |
+
 ## What I learned
 
 - A model must be tested on data it has not seen. Predictions on the training data look perfect and tell you nothing.
 - A tree that is too deep overfits and one that is too shallow underfits. I chose the size by comparing validation errors.
 - Averaging many trees (a random forest) cut the error by about a quarter compared with one unlimited tree.
+- Missing values: more complex is not always better. Median imputation beat mean imputation here, and dropping the columns was close behind.
+- Categorical data must be encoded. Ordinal encoding fails if the dat data has categories the training data lacks, and one-hot encoding is only practical for columns with few unique values.
+- A pipeline keeps preprocessing and the model together, so the same steps are applied to training, validation and test data.
+- Cross-validation gives a steadier estimate than a single split, and I used it to choose the number of trees.
+- XGBoost's parameters matter a lot: one tree gave an error of 42,679, the defaults 18,162.
+- Data leakage: a feature is a problem if it would not be known at the moment of prediction.
 
 ## Notes
 
 - The code runs inside Kaggle notebooks. The data is not included, so the file paths only work there.
-- Lessons 2 to 7 are the same exercises, with the course's setup and checking code removed.
-- Next: Kaggle's Intermediate Machine Learning (missing values, categorical data, pipelines, cross-validation).
+- The code files are the course exercises with the course's setup and checking code removed.
+- Next: Kaggle's Feature Engineering.
 
 Part of my [mobile-first AI/ML roadmap](https://github.com/casualmahir/mobile-ai-roadmap).

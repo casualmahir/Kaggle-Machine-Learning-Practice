@@ -59,6 +59,30 @@ The exercises use different sets of columns, so compare numbers only within the 
 | XGBoost | 1000 trees, learning rate 0.05 | 17,224 |
 | XGBoost | One tree (deliberately bad) | 42,679 |
 
+## Feature Engineering
+
+Exercises from Kaggle's Feature Engineering course, all on the Ames housing data. Folder: `feature-engineering/`.
+
+| File | Topic |
+|---|---|
+| `01_mutual_information.py` | Ranking features by mutual information, finding interactions |
+| `02_creating_features.py` | Ratios, sums, interactions, counts, grouped transforms |
+| `03_clustering_with_k_means.py` | Cluster labels and cluster-distance features |
+| `04_principal_component_analysis.py` | Loadings, PCA features, outlier detection |
+| `05_target_encoding.py` | M-estimate encoding and why it overfits |
+
+### Results (XGBoost, 5-fold CV, RMSLE, lower is better)
+
+| Experiment | RMSLE |
+|---|---|
+| Baseline (original features) | 0.1434 |
+| Created features (ratios, sums, counts, grouped median) | 0.1395 |
+| K-means cluster labels | 0.1424 |
+| Cluster labels + centroid distances | 0.1382 |
+| PCA components added | 0.1386 |
+| Target encoding of `Neighborhood` | 0.1434 (no gain) |
+| Target encoding fit on the same data (overfitting demo) | 0.0375 (fake) |
+
 ## What I learned
 
 - A model must be tested on data it has not seen. Predictions on the training data look perfect and tell you nothing.
@@ -70,11 +94,14 @@ The exercises use different sets of columns, so compare numbers only within the 
 - Cross-validation gives a steadier estimate than a single split, and I used it to choose the number of trees.
 - XGBoost's parameters matter a lot: one tree gave an error of 42,679, the defaults 18,162.
 - Data leakage: a feature is a problem if it would not be known at the moment of prediction.
-
+- Mutual information is a quick way to rank features; the top Ames features were quality, location, size and year.
+- Good new features were small gains here (best: 0.1434 to 0.1382), so every idea needs a score check.
+- PCA loadings show what a component means (PC1 was a "size" component), and the extremes of a component can reveal outliers such as partial sales.
+- Target encoding must be fit on data the model does not train on, otherwise a meaningless feature can look perfect.
 ## Notes
 
 - The code runs inside Kaggle notebooks. The data is not included, so the file paths only work there.
 - The code files are the course exercises with the course's setup and checking code removed.
-- Next: Kaggle's Feature Engineering.
+- Next: Kaggle's Intro to SQL.
 
 Part of my [mobile-first AI/ML roadmap](https://github.com/casualmahir/mobile-ai-roadmap).

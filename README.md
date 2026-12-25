@@ -1,6 +1,6 @@
 # Kaggle Machine Learning Practice
 
-My exercise code from Kaggle Learn's **Intro to Machine Learning** and **Intermediate Machine Learning** courses, using scikit-learn, XGBoost and the Iowa house prices data.
+My exercise code from Kaggle Learn's **Intro to Machine Learning**, **Intermediate Machine Learning** and **Feature Engineering** courses, using scikit-learn, XGBoost,PCA and the Iowa house prices data.
 
 ## Intro to Machine Learning
 

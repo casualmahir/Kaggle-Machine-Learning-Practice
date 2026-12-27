@@ -102,6 +102,6 @@ Exercises from Kaggle's Feature Engineering course, all on the Ames housing data
 
 - The code runs inside Kaggle notebooks. The data is not included, so the file paths only work there.
 - The code files are the course exercises with the course's setup and checking code removed.
-- Next: Kaggle's Intro to SQL.
+- Next: Kaggle's Intro to SQL (in [Kaggle-Data-Science-Practice](https://github.com/casualmahir/Kaggle-Data-Science-Practice)), then my first end-to-end project.
 
 Part of my [mobile-first AI/ML roadmap](https://github.com/casualmahir/mobile-ai-roadmap).
